@@ -80,6 +80,8 @@ Environment variables:
 - `LABELIXA_API_KEY` — optional `lbx_` API key. Without it the anonymous
   quota applies.
 - `LABELIXA_BASE_URL` — optional; defaults to `https://api.labelixa.com`.
+  With an API key set it must be an https address (plain http is accepted
+  only for localhost); otherwise the server does not start.
 
 Requests never follow redirects, so a server cannot forward your key to
 another host. Numeric inputs are checked before a request is made: `dpmm`

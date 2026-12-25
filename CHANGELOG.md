@@ -4,6 +4,13 @@ All notable changes to the `labelixa-mcp` npm package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.4] - 2026-12-24
+
+### Security
+- With an API key set, `LABELIXA_BASE_URL` must be an https address (plain
+  http is accepted only for localhost). The server refuses to start
+  otherwise instead of sending the key readable over the network.
+
 ## [0.5.3] - 2026-11-24
 
 ### Changed

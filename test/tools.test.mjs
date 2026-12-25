@@ -371,3 +371,14 @@ test("error with extra fields: sentence first, extra fields in English", async (
   assert.equal(r.isError, true);
   assert.match(r.content[0].text, /Unknown printer model \{"models":\["zd421"\]\}/);
 });
+
+test("the API key is never sent over plain http to another machine", () => {
+  for (const baseUrl of ["http://labels.company.local:8000", "ftp://x", "not a url"]) {
+    assert.throws(() => createContext({ apiKey: "lbx_x", baseUrl }), /base URL/);
+  }
+  for (const baseUrl of ["https://labels.company.local", "http://localhost:8000",
+                         "http://127.0.0.1:8000", "http://[::1]:8000"]) {
+    createContext({ apiKey: "lbx_x", baseUrl });
+  }
+  createContext({ baseUrl: "http://labels.company.local:8000" }); // no key, nothing to protect
+});
