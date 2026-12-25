@@ -205,6 +205,8 @@ export const VALUE_NAMES = Object.freeze({
     emulasyon: "emulation",
     dil_yok: "no_zpl_support",
     boyut_bulgusu: "size_finding",
+    genislik_asimi: "width_exceeds_printhead",
+    zpl_yok: "no_zpl_label",
   },
   "model.category": {
     masaustu: "desktop",
@@ -282,6 +284,7 @@ export const VALUE_NAMES = Object.freeze({
     sayi_degil: "not_a_number",
     sozdizimi: "syntax",
     temizlendi: "sanitized",
+    gs1_tarih: "gs1_date_invalid",
     render: "render",
   },
   "result.print.reason": {
